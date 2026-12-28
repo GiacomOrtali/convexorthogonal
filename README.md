@@ -1,30 +1,39 @@
-# Convex Orthogonal · Lean 4
+# Bend Minimization for Orthogonally Convex Drawings of Biconnected Planar Graphs
 
-La verifica 40 segue il nuovo §5 del paper. [Apri il Teorema 1.3](ConvexOrthogonal/External/DirectEmbedding.lean) o [il lemma per una tabella R](ConvexOrthogonal/GeneralBiconnected/DirectOracle.lean).
+Lean 4 formalization accompanying the paper by **Giacomo Ortali**. The project studies how to minimize the number of bends in an orthogonal drawing of a biconnected planar graph of maximum degree four while keeping the faces orthogonally convex.
 
-| Risultato | Limite deterministico nel modello di scansione |
-|---|---|
-| Una scelta su uno scheletro di m archi | m^(1+o(1)) |
-| Una tabella con riferimento fissato | m^(4+o(1)) |
-| Tutti gli embedding di un grafo di n vertici | n^(5+o(1)) |
+**[Find a result by its LaTeX label](LABELS.md)** · **[Read the main theorem](ConvexOrthogonal/External/DirectEmbedding.lean)** · **[Inspect the audit](Audit.log)**
 
-Ogni scelta genera una richiesta indipendente. Si verificano i bilanci per componente debolmente connessa e si usa il risolutore del §3.4. La verifica del §5 non richiede un vincolo di spazio.
+## Main results
 
-- [LABELS.md](LABELS.md) collega i 41 enunciati numerati alle dichiarazioni Lean.
-- [INDEX.md](INDEX.md) segue le sezioni del testo.
-- [ASSUMPTIONS.md](ASSUMPTIONS.md) specifica le ipotesi e le differenze di implementazione.
-- [DEPENDENCIES.md](DEPENDENCIES.md) descrive i moduli della nuova dimostrazione.
-- [PROGRESS.md](PROGRESS.md) riporta i risultati dei controlli.
-- [POSSIBLE_ISSUES.md](POSSIBLE_ISSUES.md) registra i controlli critici.
-- [DECLARATIONS.md](DECLARATIONS.md) elenca le dichiarazioni controllate per nome.
+Each algorithm returns a minimum-bend representation or detects infeasibility. The bounds below use the cost models and external results described under [Scope](#scope).
 
-## Riproduzione
+| Paper | Setting | Time bound | Lean source |
+|---|---|---|---|
+| Theorem 1.1 | Fixed embedding | $n^{1+o(1)}$ deterministic or $\widetilde{O}(n)$ randomized expected | [SolverFinal.lean](ConvexOrthogonal/PlaneGraphs/SolverFinal.lean) |
+| Theorem 1.2 | Series-parallel graphs, variable embedding | $O(n)$ | [FanMachine.lean](ConvexOrthogonal/External/FanMachine.lean) |
+| Theorem 1.3 | Simple graphs, variable embedding | $n^{5+o(1)}$ deterministic | [DirectEmbedding.lean](ConvexOrthogonal/External/DirectEmbedding.lean) |
 
-Dalla cartella del progetto, con le dipendenze del manifest disponibili, eseguire in PowerShell
+Section 5 evaluates each query network independently. For a fixed reference edge at an R-node with $m$ skeleton edges, the [dominance table](ConvexOrthogonal/GeneralBiconnected/DirectOracle.lean) takes $m^{4+o(1)}$ time. The [component solver](ConvexOrthogonal/GeneralBiconnected/DirectFlowSolver.lean) checks balances in each weakly connected component and combines the integral optima. The [global bound](ConvexOrthogonal/GeneralBiconnected/DirectCountCosts.lean) includes rejected choices.
 
-```powershell
+## Reproduce the verification
+
+Install [Elan](https://github.com/leanprover/elan) and Git. The repository pins Lean in [lean-toolchain](lean-toolchain) and the Mathlib revision in [lake-manifest.json](lake-manifest.json).
+
+```sh
+git clone --branch v1.0-arxiv https://github.com/GiacomOrtali/convexorthogonal.git
+cd convexorthogonal
+lake exe cache get
 lake build
 lake env lean Audit.lean
 ```
 
-Per una nuova estrazione, `lake exe cache get` consente di ottenere i file compilati di mathlib. L’audit ricrea gli indici LABELS.md e DECLARATIONS.md. L’archivio contiene i sorgenti, il manifest e i log, senza la cache .lake o le versioni storiche.
+The build imports 781 project modules. [Audit.lean](Audit.lean) checks 1,751 declarations by name, inspects the axioms of 17,109 project declarations including generated ones, and verifies that all 41 paper labels resolve to checked declarations. The only permitted axioms are `propext`, `Classical.choice`, and `Quot.sound`. The audit regenerates [LABELS.md](LABELS.md) and [DECLARATIONS.md](DECLARATIONS.md).
+
+## Scope
+
+The geometric characterizations, SPQR embedding results, and external algorithms for minimum-cost flow and rounding appear as explicit hypotheses. In particular, Theorem 1.3 uses the deterministic solver of van den Brand et al. and the rounding result of Kang and Payor.
+
+The time bounds count solver calls, table operations, and linear scans. They allow a constant amount of work per scanned item and do not certify the wall-clock time of compiled Lean code. The formalization visits both mirror orientations explicitly. The paper uses reflection to avoid one visit. Both visits are included in the formal cost bound.
+
+[Assumptions](ASSUMPTIONS.md), [section index](INDEX.md), [module dependencies](DEPENDENCIES.md), and [modeling notes](POSSIBLE_ISSUES.md) are in Italian. The [paper-to-Lean index](LABELS.md) uses line numbers from the arXiv manuscript identified in [PROGRESS.md](PROGRESS.md).

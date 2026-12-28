@@ -1,6 +1,6 @@
 # Verifica 40 · Sezione 5
 
-Testo di riferimento nella cartella Paper, `main.tex` con SHA-256 `3AF1C2034EF64D165D501A5A8F1125644A7C959CA673544553C0A18964343AFA`. Le modifiche successive all’allegato spostano van den Brand nell’enunciato principale, richiedono il bilancio in ogni componente, esplicitano il tempo per tabella ed eliminano il limite di spazio.
+La release `v1.0-arxiv` si riferisce al manoscritto arXiv `main.tex` con SHA-256 `1C9134E1DBF29BBC3808E9845CA227753CBD56CBCEDD9660DB140E839B33B384`. I 41 enunciati coincidono con quelli della verifica 40. Le righe di riferimento sono state aggiornate e il progetto è stato ricompilato e verificato.
 
 ## Controlli completati
 
@@ -15,4 +15,4 @@ Il risultato è condizionato ai dati e ai risultati esterni descritti in [ASSUMP
 
 ## Ripresa
 
-La versione verificata è `verified-40.zip`. La verifica 39 e i 244 sorgenti disattivati sono conservati separatamente. Per confrontare una revisione successiva partire dai label in [LABELS.md](LABELS.md). Per una verifica a livello di RAM servirebbe anzitutto misurare la costruzione dei dati e l’emissione finale invece di applicare una tariffa per scansione.
+Il tag `v1.0-arxiv` identifica la versione del codice associata al manoscritto. Il branch `old` conserva la versione GitHub precedente. Per confrontare una revisione successiva partire dai label in [LABELS.md](LABELS.md). Per una verifica a livello di RAM servirebbe anzitutto misurare la costruzione dei dati e l’emissione finale invece di applicare una tariffa per scansione.

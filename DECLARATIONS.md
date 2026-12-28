@@ -1,6 +1,6 @@
-# Risultati verificati per nome
+# Declarations checked by name
 
-L'indice viene rigenerato da Audit.lean a partire dai moduli importati. I nomi sono relativi a ConvexOrthogonal. INDEX.md dà il raccordo ai label.
+Audit.lean generates this index from the imported modules. Names omit the ConvexOrthogonal prefix. See [LABELS.md](LABELS.md) for the corresponding paper labels.
 
 - [`Admissible.infix_of`](ConvexOrthogonal/SeriesParallel/Partial.lean) — SeriesParallel.Partial
 - [`Angular.complete`](ConvexOrthogonal/PlaneGraphs/Angular.lean) — PlaneGraphs.Angular

@@ -1774,7 +1774,7 @@ run_meta do
     if line.startsWith "#print axioms " then some (line.drop 14).toString.trimAscii.toString
     else none).toArray.qsort (· < ·)
   if names.isEmpty then throwError "No named checks found"
-  let mut doc := "# Risultati verificati per nome\n\nL'indice viene rigenerato da Audit.lean a partire dai moduli importati. I nomi sono relativi a ConvexOrthogonal. INDEX.md dà il raccordo ai label.\n\n"
+  let mut doc := "# Declarations checked by name\n\nAudit.lean generates this index from the imported modules. Names omit the ConvexOrthogonal prefix. See [LABELS.md](LABELS.md) for the corresponding paper labels.\n\n"
   for name in names do
     let n := name.toName
     let some idx := env.getModuleIdxFor? n | throwError "Undeclared {n}"
@@ -1785,50 +1785,50 @@ run_meta do
   IO.FS.writeFile "DECLARATIONS.md" doc
   -- Cross-check the original labels against the imported Lean environment.
   let labels : List (String × Nat × String) := [
-    ("th:1", 535, "Plane.Report.th_fixed_files Plane.Report.th_fixed_files_expected"),
-    ("th:28", 543, "External.sp_compiled SPQR.Instructions.compact_drawing"),
-    ("th:general-variable-embedding", 547, "External.th_general_variable_embedding SPQR.Mixed.Independent.solve_pass SPQR.Mixed.Machine.direct_total Flow.Network.Direct.solve"),
-    ("de:2", 573, "Plane Shape Plane.Convex"),
-    ("de:3", 581, "Word summary caps cyclicCaps"),
-    ("le:4", 772, "cyclic_identity outer_caps four_caps inner_bound"),
-    ("de:5", 802, "SPQR.Data.expansion SPQR.Data.augmented Region.Marking.regular_iff"),
-    ("le:tamassia", 1289, "External.Tamassia"),
-    ("le:convex", 1307, "External.PolygonCriterion External.criteria"),
-    ("le:spqr", 1320, "External.SPOrders External.MixedOrders SPQR.Normalized.total"),
-    ("le:9", 1599, "le_9 le_9_outer"),
-    ("le:10", 1618, "Normalization.le_10 Normalization.uniform_of_best"),
-    ("de:11", 1764, "Plane.subdivision Layout"),
-    ("le:12", 1785, "Plane.le_12_sound Plane.le_12_complete"),
-    ("co:14", 1853, "Plane.Outer.Batch.co_14_all_files Plane.Outer.Batch.co_14_all_files_expected"),
-    ("le:boundary-faces", 1897, "SPQR.Rotations.observation SPQR.Rotations.interval_observation"),
-    ("de:19", 1906, "PartialShape Region.Marking.regular_iff"),
-    ("de:state", 1912, "State PortRecord PartialShape.HasState"),
-    ("le:20", 2036, "PartialShape.le_20 StateCode.constant_bound"),
-    ("le:21", 2121, "Counts.le_21a Oracle.Seam.Disk.le_21_complete_embedding Oracle.Seam.OpenDisk.le_21_partial_embedding"),
-    ("le:22", 2270, "SPQR.Rotations.le_22_regular SPQR.Rotations.le_22_interval"),
-    ("le:23", 2359, "Chain.le_23_cost Chain.le_23_short_optimum SPQR.Meter.le_23_time"),
-    ("le:24", 2386, "Series.le_24"),
-    ("co:series", 2504, "Series.co_series Series.series_minimum"),
-    ("le:25", 2642, "Parallel.le_25 Parallel.le_25_orders"),
-    ("le:26", 2802, "Triple.le_26 Triple.le_26_ordered"),
-    ("co:parallel", 2876, "Parallel.parallel_minimum Triple.triple_minimum"),
-    ("le:all-tables", 2973, "SPQR.Instructions.le_all_tables SPQR.Instructions.indexed_two_passes"),
-    ("le:27", 3054, "Plane.Removal.le_27"),
-    ("co:closure", 3065, "Plane.Removal.co_closure SPQR.Meter.rootScan_linear"),
-    ("le:three-cap-root", 3246, "SPQR.Rotations.le_three_cap_root"),
-    ("le:compat-substitution", 3402, "Compatibility.compat_substitution_linear Compatibility.compat_substitution_cyclic"),
-    ("le:closed-transitions", 3491, "Table.series_closed Table.parallel_closed Table.triple_closed SPQR.Gate.retrieve"),
-    ("obs:forced-sectors", 3509, "Lens.RStar.obs_forced_sectors"),
-    ("le:intrinsic-lens", 3599, "Lens.intrinsic_lens Lens.Embedding.reach"),
-    ("le:lens-gadgets", 3937, "Chain.Gadget.le_lens_gadgets_chain Lens.Embedding.exact_lens"),
-    ("le:frozen-word-length", 4187, "Frozen.le_frozen_word_length"),
-    ("le:terminal-requirements", 4941, "PathFlow.le_terminal_requirements PathFlow.masked_iff"),
-    ("co:query-network", 5165, "Oracle.Layout.co_query_network Oracle.Layout.co_query_network_rows"),
-    ("le:compatible-R-oracle", 5188, "SPQR.Rotations.Setup.le_compatible_R_oracle SPQR.Rotations.Setup.answer SPQR.Mixed.Independent.solve_table Oracle.Layout.Indexed.direct SPQR.RStep.assemble"),
-    ("th:internal-faces-fixed", 5250, "Plane.Report.th_fixed_files Plane.Report.th_fixed_files_expected Layout.contracted_iff")]
+    ("th:1", 553, "Plane.Report.th_fixed_files Plane.Report.th_fixed_files_expected"),
+    ("th:28", 561, "External.sp_compiled SPQR.Instructions.compact_drawing"),
+    ("th:general-variable-embedding", 565, "External.th_general_variable_embedding SPQR.Mixed.Independent.solve_pass SPQR.Mixed.Machine.direct_total Flow.Network.Direct.solve"),
+    ("de:2", 593, "Plane Shape Plane.Convex"),
+    ("de:3", 601, "Word summary caps cyclicCaps"),
+    ("le:4", 794, "cyclic_identity outer_caps four_caps inner_bound"),
+    ("de:5", 824, "SPQR.Data.expansion SPQR.Data.augmented Region.Marking.regular_iff"),
+    ("le:tamassia", 1314, "External.Tamassia"),
+    ("le:convex", 1332, "External.PolygonCriterion External.criteria"),
+    ("le:spqr", 1345, "External.SPOrders External.MixedOrders SPQR.Normalized.total"),
+    ("le:9", 1626, "le_9 le_9_outer"),
+    ("le:10", 1645, "Normalization.le_10 Normalization.uniform_of_best"),
+    ("de:11", 1793, "Plane.subdivision Layout"),
+    ("le:12", 1814, "Plane.le_12_sound Plane.le_12_complete"),
+    ("co:14", 1882, "Plane.Outer.Batch.co_14_all_files Plane.Outer.Batch.co_14_all_files_expected"),
+    ("le:boundary-faces", 1926, "SPQR.Rotations.observation SPQR.Rotations.interval_observation"),
+    ("de:19", 1935, "PartialShape Region.Marking.regular_iff"),
+    ("de:state", 1941, "State PortRecord PartialShape.HasState"),
+    ("le:20", 2065, "PartialShape.le_20 StateCode.constant_bound"),
+    ("le:21", 2150, "Counts.le_21a Oracle.Seam.Disk.le_21_complete_embedding Oracle.Seam.OpenDisk.le_21_partial_embedding"),
+    ("le:22", 2299, "SPQR.Rotations.le_22_regular SPQR.Rotations.le_22_interval"),
+    ("le:23", 2388, "Chain.le_23_cost Chain.le_23_short_optimum SPQR.Meter.le_23_time"),
+    ("le:24", 2415, "Series.le_24"),
+    ("co:series", 2533, "Series.co_series Series.series_minimum"),
+    ("le:25", 2671, "Parallel.le_25 Parallel.le_25_orders"),
+    ("le:26", 2834, "Triple.le_26 Triple.le_26_ordered"),
+    ("co:parallel", 2908, "Parallel.parallel_minimum Triple.triple_minimum"),
+    ("le:all-tables", 3005, "SPQR.Instructions.le_all_tables SPQR.Instructions.indexed_two_passes"),
+    ("le:27", 3086, "Plane.Removal.le_27"),
+    ("co:closure", 3097, "Plane.Removal.co_closure SPQR.Meter.rootScan_linear"),
+    ("le:three-cap-root", 3278, "SPQR.Rotations.le_three_cap_root"),
+    ("le:compat-substitution", 3434, "Compatibility.compat_substitution_linear Compatibility.compat_substitution_cyclic"),
+    ("le:closed-transitions", 3523, "Table.series_closed Table.parallel_closed Table.triple_closed SPQR.Gate.retrieve"),
+    ("obs:forced-sectors", 3541, "Lens.RStar.obs_forced_sectors"),
+    ("le:intrinsic-lens", 3631, "Lens.intrinsic_lens Lens.Embedding.reach"),
+    ("le:lens-gadgets", 3969, "Chain.Gadget.le_lens_gadgets_chain Lens.Embedding.exact_lens"),
+    ("le:frozen-word-length", 4221, "Frozen.le_frozen_word_length"),
+    ("le:terminal-requirements", 4990, "PathFlow.le_terminal_requirements PathFlow.masked_iff"),
+    ("co:query-network", 5218, "Oracle.Layout.co_query_network Oracle.Layout.co_query_network_rows"),
+    ("le:compatible-R-oracle", 5241, "SPQR.Rotations.Setup.le_compatible_R_oracle SPQR.Rotations.Setup.answer SPQR.Mixed.Independent.solve_table Oracle.Layout.Indexed.direct SPQR.RStep.assemble"),
+    ("th:internal-faces-fixed", 5303, "Plane.Report.th_fixed_files Plane.Report.th_fixed_files_expected Layout.contracted_iff")]
   unless labels.length == 41 && (labels.map Prod.fst).eraseDups.length == 41 do
     throwError "Incomplete or duplicate paper labels"
-  let mut guide := "# Dal paper a Lean\n\nOgni collegamento apre il sorgente che contiene la dichiarazione. Audit.lean verifica il nome e ricava il modulo dal progetto compilato. Per le ipotesi e i limiti vedere [INDEX.md](INDEX.md) e [ASSUMPTIONS.md](ASSUMPTIONS.md).\n\n| Label | Riga di main.tex | Dichiarazioni principali |\n|---|---:|---|\n"
+  let mut guide := "# From the paper to Lean\n\nLine numbers refer to the LaTeX source of the arXiv manuscript. Audit.lean resolves each declaration to its compiled module. See the [section index](INDEX.md) and [assumptions](ASSUMPTIONS.md) for scope and details.\n\n| Label | Line in main.tex | Main declarations |\n|---|---:|---|\n"
   for (label, line, entries) in labels do
     let mut links : Array String := #[]
     for entry in entries.splitOn " " do
