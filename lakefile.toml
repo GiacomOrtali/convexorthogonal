@@ -1,10 +1,11 @@
-name = "convexortho"
-defaultTargets = ["ConvexOrtho"]
+name = "convexOrthogonal"
+version = "0.1.0"
+defaultTargets = ["ConvexOrthogonal"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "master"
+rev = "aa1c06c5b0d09a94b6f3785865aee1cbe36eb5de"
 
 [[lean_lib]]
-name = "ConvexOrtho"
+name = "ConvexOrthogonal"

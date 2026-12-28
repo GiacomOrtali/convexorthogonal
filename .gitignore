@@ -1,0 +1,8 @@
+/.lake/
+*.olean
+*.ilean
+*.olean.*
+/Legacy39/
+/verified-*.zip
+.DS_Store
+Thumbs.db
